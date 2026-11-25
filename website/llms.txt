@@ -1,0 +1,13 @@
+# VisionSI
+
+> VisionSI: Mitigating Evidence Drift in Self-Improving Vision-Language Agents through Reliability-Aware Visual Credit. Under review.
+
+## Summary
+- Problem: self-improving vision-language agents usually keep harness revisions (prompts, workflows, skills) by answer correctness. This can raise accuracy while the evidence boxes the agent reports drift away from the relevant image regions. The paper calls this evidence drift.
+- Diagnosis: GEPA's accuracy gain over the initial harness with Qwen3.5-2B is 7.2 points on original images and 7.1 points under the strongest whole-image blur; across three VLMs, 3.8 of a 7.3-point gain remains after blurring.
+- Method: for each training question the frozen VLM proposes a reference region conditioned on the correct answer. A whole-image blur measures image reliance r_i and a blur of the reference measures its coverage m_i. The reliability weight w_i = tanh(r_i / tau) * m_i scales the credit for box agreement: Q = mean((A_i + w_i * IoU(B, M_i)) / 2). A Visual-Coherent Batch Sampler groups visually similar questions. No box labels, no weight updates, no test-time intervention.
+- Results (average over Qwen3-VL-8B, Gemma-4-E4B, Qwen3.5-2B, InternVL3.5-8B and UMI-VQA, Super-CLEVR, EarthReason, DrivingVQA, ScreenQA): GEPA 58.7 / 36.4 / 31.2 (accuracy / gIoU / cIoU) to 67.0 / 47.2 / 41.4 with VisionSI; Hyperagents 56.0 / 38.8 / 32.6 to 68.3 / 47.1 / 41.1. gIoU improves in 38 of 40 matched host comparisons.
+
+## Links
+- Project page: https://nanboy-ronan.github.io/VISIONSI/
+- Code: https://github.com/Nanboy-Ronan/VISIONSI
