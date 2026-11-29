@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VisionSI: Mitigating Evidence Drift in Self-Improving Vision-Language Agents</title>
-  <meta name="description" content="VisionSI identifies evidence drift in self-improving vision-language agents: optimizing answer correctness can raise accuracy while the reported evidence boxes drift away from the relevant image regions. VisionSI adds reliability-aware visual credit to GEPA (SI) and Hyperagents (RSI) without bounding-box supervision, improving accuracy, gIoU and cIoU across four VLMs and five domains.">
+  <title>VisionSI: Do Self-Improving Vision-Language Agents Really Learn to See? Diagnosing and Mitigating Evidence Drift</title>
+  <meta name="description" content="Do self-improving vision-language agents learn to see better? VisionSI diagnoses evidence drift and adds reliability-aware visual credit to GEPA and Hyperagents, improving answer accuracy and evidence localization across four VLMs and five visual domains.">
   <meta name="keywords" content="VisionSI, evidence drift, self-improving agents, recursive self-improvement, RSI, vision-language models, VLM agent, visual grounding, credit assignment, GEPA, Hyperagents, prompt optimization, harness optimization">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://nanboy-ronan.github.io/VISIONSI/">
@@ -13,24 +13,24 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="VisionSI">
   <meta property="og:url" content="https://nanboy-ronan.github.io/VISIONSI/">
-  <meta property="og:title" content="VisionSI: Mitigating Evidence Drift in Self-Improving Vision-Language Agents through Reliability-Aware Visual Credit">
-  <meta property="og:description" content="Better answers do not mean better visual evidence. VisionSI adds reliability-aware visual credit to self-improving VLM agents and improves both accuracy and localization.">
+  <meta property="og:title" content="VisionSI: Do Self-Improving Vision-Language Agents Really Learn to See? Diagnosing and Mitigating Evidence Drift">
+  <meta property="og:description" content="Do self-improving vision-language agents learn to see better? VisionSI diagnoses evidence drift and adds reliability-aware visual credit to GEPA and Hyperagents, improving answer accuracy and evidence localization across four VLMs and five visual domains.">
   <meta property="og:image" content="https://nanboy-ronan.github.io/VISIONSI/static/images/fig1_teaser.png">
   <meta property="og:image:alt" content="Accuracy rises while evidence IoU falls for GEPA and Hyperagents; VisionSI improves both.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="VisionSI: Mitigating Evidence Drift in Self-Improving VLM Agents">
-  <meta name="twitter:description" content="Answer-only self-improvement can raise accuracy while evidence boxes drift. VisionSI fixes the credit signal without box labels.">
+  <meta name="twitter:title" content="VisionSI: Do Self-Improving Vision-Language Agents Really Learn to See? Diagnosing and Mitigating Evidence Drift">
+  <meta name="twitter:description" content="Do self-improving vision-language agents learn to see better? VisionSI diagnoses evidence drift and adds reliability-aware visual credit to GEPA and Hyperagents, improving answer accuracy and evidence localization across four VLMs and five visual domains.">
   <meta name="twitter:image" content="https://nanboy-ronan.github.io/VISIONSI/static/images/fig1_teaser.png">
-  <meta name="citation_title" content="VisionSI: Mitigating Evidence Drift in Self-Improving Vision-Language Agents through Reliability-Aware Visual Credit">
+  <meta name="citation_title" content="VisionSI: Do Self-Improving Vision-Language Agents Really Learn to See? Diagnosing and Mitigating Evidence Drift">
   <meta name="citation_publication_date" content="2026">
   <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
-  "headline": "VisionSI: Mitigating Evidence Drift in Self-Improving Vision-Language Agents through Reliability-Aware Visual Credit",
+  "headline": "VisionSI: Do Self-Improving Vision-Language Agents Really Learn to See? Diagnosing and Mitigating Evidence Drift",
   "name": "VisionSI",
-  "description": "VisionSI identifies evidence drift in self-improving vision-language agents: optimizing answer correctness can raise accuracy while the reported evidence boxes drift away from the relevant image regions. VisionSI adds reliability-aware visual credit to GEPA (SI) and Hyperagents (RSI) without bounding-box supervision, improving accuracy, gIoU and cIoU across four VLMs and five domains.",
+  "description": "Do self-improving vision-language agents learn to see better? VisionSI diagnoses evidence drift and adds reliability-aware visual credit to GEPA and Hyperagents, improving answer accuracy and evidence localization across four VLMs and five visual domains.",
   "url": "https://nanboy-ronan.github.io/VISIONSI/",
   "image": "https://nanboy-ronan.github.io/VISIONSI/static/images/fig1_teaser.png",
   "inLanguage": "en",
@@ -58,7 +58,8 @@
    "Visual evidence localization",
    "Credit assignment"
   ],
-  "isBasedOn": "https://github.com/Nanboy-Ronan/VISIONSI"
+  "isBasedOn": "https://github.com/Nanboy-Ronan/VISIONSI",
+  "abstract": "Self-improvement (SI) and recursive self-improvement (RSI) enable vision-language agents to evolve their harnesses, including prompts, workflows, and reusable skills, without updating model weights. But do these agents learn to see better, or merely to answer better? We identify evidence drift: answer-only harness optimization can improve answer accuracy while degrading the localization of reported visual evidence. Across three vision-language models (VLMs), 3.8 percentage points of GEPA's 7.3-point accuracy gain persist under whole-image blurring, suggesting that answer-only optimization can reward textual shortcuts rather than improved visual observation. To mitigate evidence drift, we introduce VisionSI, which integrates reliability-aware visual credit assignment into existing SI and RSI methods without bounding-box supervision. Whole-image and region-specific visual interventions estimate the reliability of model-generated visual references, determining how much credit is assigned to reference agreement during harness selection. An auxiliary Visual-Coherent Batch Sampler facilitates the learning of reusable visual instructions. Across four VLMs, five visual domains, and ten SI and RSI baselines, integrating VisionSI into GEPA and Hyperagents improves average answer accuracy by 8.3 and 12.3 percentage points, respectively, with corresponding gains of 10.8 and 8.3 points in mean evidence IoU. These findings highlight the importance of visual grounding beyond answer accuracy in self-improving multimodal agents."
  },
  {
   "@context": "https://schema.org",
@@ -139,7 +140,7 @@
 <header class="hero-block" id="overview">
   <div class="hero-inner">
     <span class="venue-tag">Under review</span>
-    <h1 class="paper-title"><span class="brand">VisionSI</span>: Mitigating Evidence Drift in Self-Improving Vision-Language Agents through Reliability-Aware Visual Credit</h1>
+    <h1 class="paper-title"><span class="brand">VisionSI</span>: Do Self-Improving Vision-Language Agents Really Learn to See? Diagnosing and Mitigating Evidence Drift</h1>
     <p class="authors">Anonymous Authors</p>
     <div class="link-row">
       <span class="pill is-soon" title="The arXiv version will be linked here"><i class="fa-solid fa-file-lines"></i> arXiv <small>coming soon</small></span>
@@ -353,7 +354,7 @@
     </div>
     <details class="abstract-details">
       <summary>Read the abstract</summary>
-      <p>Self-improving vision-language agents evolve the prompts, workflows, and reusable skills around frozen models using feedback from previous executions. However, better answers do not necessarily reflect better use of visual evidence. We first analyze GEPA, a representative self-improvement method that selects harness revisions by answer correctness, and identify evidence drift: selected revisions can improve answer accuracy while degrading the localization of their reported boxes. We introduce VisionSI, which integrates reliability-aware visual credit assignment into existing SI and RSI methods without bounding-box supervision. For each training question, the frozen VLM generates a reference region conditioned on the correct answer. Two visual interventions estimate the model's reliance on the image and how much of that reliance is captured by the reference bounding box. These estimates define a reliability weight that controls the visual credit assigned to reference agreement. An auxiliary Visual-Coherent Batch Sampler groups image-question pairs with similar visual patterns into the same batch, strengthening the learning signal for harness updating. Across matched self-improvement and recursive self-improvement evaluations, VisionSI improves average answer accuracy and evidence localization without updating model weights.</p>
+      <p>Self-improvement (SI) and recursive self-improvement (RSI) enable vision-language agents to evolve their harnesses, including prompts, workflows, and reusable skills, without updating model weights. But do these agents learn to see better, or merely to answer better? We identify evidence drift: answer-only harness optimization can improve answer accuracy while degrading the localization of reported visual evidence. Across three vision-language models (VLMs), 3.8 percentage points of GEPA's 7.3-point accuracy gain persist under whole-image blurring, suggesting that answer-only optimization can reward textual shortcuts rather than improved visual observation. To mitigate evidence drift, we introduce VisionSI, which integrates reliability-aware visual credit assignment into existing SI and RSI methods without bounding-box supervision. Whole-image and region-specific visual interventions estimate the reliability of model-generated visual references, determining how much credit is assigned to reference agreement during harness selection. An auxiliary Visual-Coherent Batch Sampler facilitates the learning of reusable visual instructions. Across four VLMs, five visual domains, and ten SI and RSI baselines, integrating VisionSI into GEPA and Hyperagents improves average answer accuracy by 8.3 and 12.3 percentage points, respectively, with corresponding gains of 10.8 and 8.3 points in mean evidence IoU. These findings highlight the importance of visual grounding beyond answer accuracy in self-improving multimodal agents.</p>
     </details>
   </div>
 </section>
@@ -394,8 +395,7 @@
     <div class="bib-box">
       <button class="copy-btn" id="copy-bib" type="button">Copy</button>
 <pre id="bibtex">@article{visionsi2026,
-  title   = {VisionSI: Mitigating Evidence Drift in Self-Improving
-             Vision-Language Agents through Reliability-Aware Visual Credit},
+  title   = {VisionSI: Do Self-Improving Vision-Language Agents Really Learn to See? Diagnosing and Mitigating Evidence Drift},
   author  = {Anonymous Authors},
   journal = {Under review},
   year    = {2026}
@@ -406,7 +406,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>VisionSI: Mitigating Evidence Drift in Self-Improving Vision-Language Agents · <a href="https://github.com/Nanboy-Ronan/VISIONSI">GitHub</a></p>
+  <p>VisionSI: Do Self-Improving Vision-Language Agents Really Learn to See? Diagnosing and Mitigating Evidence Drift · <a href="https://github.com/Nanboy-Ronan/VISIONSI">GitHub</a></p>
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged figure"><img alt=""></div>

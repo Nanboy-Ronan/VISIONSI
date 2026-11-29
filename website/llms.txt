@@ -1,6 +1,10 @@
 # VisionSI
 
-> VisionSI: Mitigating Evidence Drift in Self-Improving Vision-Language Agents through Reliability-Aware Visual Credit. Under review.
+> VisionSI: Do Self-Improving Vision-Language Agents Really Learn to See? Diagnosing and Mitigating Evidence Drift. Under review.
+
+## Abstract
+
+Self-improvement (SI) and recursive self-improvement (RSI) enable vision-language agents to evolve their harnesses, including prompts, workflows, and reusable skills, without updating model weights. But do these agents learn to see better, or merely to answer better? We identify evidence drift: answer-only harness optimization can improve answer accuracy while degrading the localization of reported visual evidence. Across three vision-language models (VLMs), 3.8 percentage points of GEPA's 7.3-point accuracy gain persist under whole-image blurring, suggesting that answer-only optimization can reward textual shortcuts rather than improved visual observation. To mitigate evidence drift, we introduce VisionSI, which integrates reliability-aware visual credit assignment into existing SI and RSI methods without bounding-box supervision. Whole-image and region-specific visual interventions estimate the reliability of model-generated visual references, determining how much credit is assigned to reference agreement during harness selection. An auxiliary Visual-Coherent Batch Sampler facilitates the learning of reusable visual instructions. Across four VLMs, five visual domains, and ten SI and RSI baselines, integrating VisionSI into GEPA and Hyperagents improves average answer accuracy by 8.3 and 12.3 percentage points, respectively, with corresponding gains of 10.8 and 8.3 points in mean evidence IoU. These findings highlight the importance of visual grounding beyond answer accuracy in self-improving multimodal agents.
 
 ## Summary
 - Problem: self-improving vision-language agents usually keep harness revisions (prompts, workflows, skills) by answer correctness. This can raise accuracy while the evidence boxes the agent reports drift away from the relevant image regions. The paper calls this evidence drift.
